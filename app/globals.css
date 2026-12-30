@@ -1,0 +1,401 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.875rem;
+
+  /* Semantic tokens */
+  --background: #2a1a33;
+  --foreground: #fbf3ee;
+  --card: #fbf5ec;
+  --card-foreground: #3a2733;
+  --popover: #fbf5ec;
+  --popover-foreground: #3a2733;
+  --primary: #dd3f78;
+  --primary-foreground: #fff8f4;
+  --secondary: #f6e3e7;
+  --secondary-foreground: #5d3a4b;
+  --muted: #f1e7dd;
+  --muted-foreground: #8b7784;
+  --accent: #f58f7c;
+  --accent-foreground: #401f2b;
+  --destructive: #c93a4f;
+  --border: #e8dad0;
+  --input: #e8dad0;
+  --ring: #dd3f78;
+  --chart-1: #dd3f78;
+  --chart-2: #f58f7c;
+  --chart-3: #f2748f;
+  --chart-4: #8b7784;
+  --chart-5: #3a2733;
+
+  /* Garden palette */
+  --ink: #2a1a33;
+  --ink-text: #3a2733;
+  --cream: #fbf5ec;
+  --blush: #f6e3e7;
+  --rose: #dd3f78;
+  --rose-soft: #f2748f;
+  --coral: #f58f7c;
+  --mauve: #8b7784;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-ink: var(--ink);
+  --color-ink-text: var(--ink-text);
+  --color-cream: var(--cream);
+  --color-blush: var(--blush);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-coral: var(--coral);
+  --color-mauve: var(--mauve);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: rgba(221, 63, 120, 0.35);
+    color: #fff8f4;
+  }
+}
+
+/* ── Motion ─────────────────────────────────────────────── */
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--drift, 40px), 114vh, 0) rotate(var(--spin, 480deg));
+    opacity: 0.8;
+  }
+}
+
+.petal {
+  position: absolute;
+  top: 0;
+  width: 14px;
+  height: 18px;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #ffd7e1, #ee86a4);
+  opacity: 0;
+  animation: petal-fall linear infinite;
+  will-change: transform;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-rise-in {
+  animation: rise-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s ease-out both;
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes heart-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+.animate-heart-beat {
+  animation: heart-beat 1.6s ease-in-out infinite;
+}
+
+@keyframes load-bar {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.animate-load-bar {
+  animation: load-bar 2s ease-out forwards;
+}
+
+@keyframes prompt-bob {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -5px);
+  }
+}
+
+.animate-prompt-bob {
+  animation: prompt-bob 2.2s ease-in-out infinite;
+}
+
+@keyframes heart-float {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-8deg) scale(0.8);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(18px, -560px, 0) rotate(12deg) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.animate-heart-float {
+  animation: heart-float linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq {
+  animation: eq-bounce 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+/* Range inputs */
+input[type='range'].garden-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border);
+  outline-offset: 4px;
+}
+
+input[type='range'].garden-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--rose);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(58, 39, 51, 0.35);
+}
+
+input[type='range'].garden-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--rose);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(58, 39, 51, 0.35);
+}
+
+/* ── Welcome screen ─────────────────────────────────────── */
+
+@keyframes welcome-breathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+.welcome-zoom {
+  animation: welcome-breathe 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes firefly-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.15;
+  }
+  25% {
+    transform: translate3d(14px, -18px, 0);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(-10px, -30px, 0);
+    opacity: 0.35;
+  }
+  75% {
+    transform: translate3d(-18px, 8px, 0);
+    opacity: 0.9;
+  }
+}
+
+.firefly {
+  animation-name: firefly-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* ── YES button & celebration ───────────────────────────── */
+
+@keyframes yes-pulse {
+  0%,
+  100% {
+    box-shadow: 0 16px 40px -10px rgba(221, 63, 120, 0.9), 0 0 0 0 rgba(242, 116, 143, 0.55);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 20px 46px -10px rgba(221, 63, 120, 1), 0 0 0 12px rgba(242, 116, 143, 0);
+    transform: scale(1.045);
+  }
+}
+
+.animate-yes-pulse {
+  animation: yes-pulse 1.9s ease-in-out infinite;
+}
+
+@keyframes firework-spark {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--fx, 0px), var(--fy, 0px), 0) scale(0.25);
+    opacity: 0;
+  }
+}
+
+.firework-spark {
+  animation: firework-spark 1.5s cubic-bezier(0.16, 0.8, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes whisper-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-whisper-in {
+  animation: whisper-in 0.28s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal,
+  .animate-soft-pulse,
+  .animate-heart-beat,
+  .animate-prompt-bob,
+  .animate-heart-float,
+  .animate-eq,
+  .firefly,
+  .welcome-zoom,
+  .animate-yes-pulse,
+  .firework-spark {
+    animation-duration: 0.001s;
+    animation-iteration-count: 1;
+  }
+}
